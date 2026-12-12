@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BOOKORA — Elektron kutubxona</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f4f7fc;
+ color:#172554;
+}
+header{
+ background:#102653;
+ color:white;
+ padding:22px 7%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+}
+.logo{font-size:30px;font-weight:bold;color:#60a5fa}
+.hero{
+ text-align:center;
+ padding:65px 15px;
+ background:linear-gradient(135deg,#102653,#2563eb);
+ color:white;
+}
+.hero h1{font-size:38px}
+.search{
+ width:90%;max-width:550px;
+ padding:16px;border:0;
+ border-radius:12px;font-size:16px;
+}
+.container{padding:30px 7%}
+.categories{
+ display:flex;flex-wrap:wrap;gap:10px;
+ margin:20px 0;
+}
+button{
+ cursor:pointer;border:0;
+ padding:11px 17px;
+ border-radius:9px;
+ background:#dbeafe;color:#1e40af;
+}
+button.active{background:#1d4ed8;color:white}
+.books{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+ gap:20px;
+}
+.card{
+ background:white;padding:15px;
+ border-radius:14px;
+ box-shadow:0 4px 15px #0000000d;
+}
+.cover{
+ height:190px;
+ border-radius:9px;
+ display:flex;align-items:center;
+ justify-content:center;
+ background:linear-gradient(145deg,#1e3a8a,#60a5fa);
+ color:white;font-size:22px;font-weight:bold;
+}
+.card h3{font-size:16px}
+footer{
+ text-align:center;background:#102653;
+ color:white;padding:25px;margin-top:40px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">BOOKORA</div>
+<div>📚 Elektron kutubxona</div>
+</header>
+
+<section class="hero">
+<h1>Bilimlar sari cheksiz yo‘l!</h1>
+<p>5000+ kitob uchun yagona manzil</p>
+<input class="search" id="search"
+placeholder="Kitob nomini qidiring..."
+oninput="showBooks()">
+</section>
+
+<main class="container">
+<h2>Kitob kategoriyalari</h2>
+
+<div class="categories" id="categories">
+<button class="active" onclick="setCategory('Barchasi',this)">Barchasi</button>
+<button onclick="setCategory('Badiiy adabiyot',this)">Badiiy</button>
+<button onclick="setCategory('Tarixiy kitoblar',this)">Tarixiy</button>
+<button onclick="setCategory('Ilmiy kitoblar',this)">Ilmiy</button>
+<button onclick="setCategory('Diniy adabiyotlar',this)">Diniy</button>
+<button onclick="setCategory('Psixologiya',this)">Psixologiya</button>
+<button onclick="setCategory('Biznes va iqtisod',this)">Biznes</button>
+<button onclick="setCategory('Bolalar adabiyoti',this)">Bolalar</button>
+<button onclick="setCategory('Darsliklar',this)">Darsliklar</button>
+<button onclick="setCategory('Jahon adabiyoti',this)">Jahon adabiyoti</button>
+</div>
+
+<h2>📖 Kitoblar javoni</h2>
+<div class="books" id="books"></div>
+</main>
+
+<footer>
+<h2>BOOKORA</h2>
+<p>Bilimlar sari cheksiz yo‘l!</p>
+<p>© 2026 BOOKORA</p>
+</footer>
+
+<script>
+const books=[
+{ name:"O‘tkan kunlar",author:"Abdulla Qodiriy",cat:"Badiiy adabiyot"},
+{ name:"Mehrobdan chayon",author:"Abdulla Qodiriy",cat:"Badiiy adabiyot"},
+{ name:"Shum bola",author:"G‘afur G‘ulom",cat:"Badiiy adabiyot"},
+{ name:"Tarixi jadid",author:"Tarixiy asar",cat:"Tarixiy kitoblar"},
+{ name:"Psixologiya asoslari",author:"Turli mualliflar",cat:"Psixologiya"},
+{ name:"Matematika",author:"O‘quv qo‘llanma",cat:"Darsliklar"},
+{ name:"Ilm va tafakkur",author:"Ilmiy asar",cat:"Ilmiy kitoblar"},
+{ name:"Bolalar olami",author:"Bolalar uchun",cat:"Bolalar adabiyoti"}
+];
+
+let category="Barchasi";
+let favorites=JSON.parse(localStorage.getItem("favorites")||"[]");
+
+function showBooks(){
+let q=document.getElementById("search").value.toLowerCase();
+let filtered=books.filter(b=>
+b.name.toLowerCase().includes(q)&&
+(category==="Barchasi"||b.cat===category)
+);
+document.getElementById("books").innerHTML=
+filtered.map(b=>`
+<div class="card">
+<div class="cover">BOOKORA</div>
+<h3>${b.name}</h3>
+<p>${b.author}</p>
+<button onclick="favorite('${b.name}')">
+${favorites.includes(b.name)?"❤️":"🤍"} Sevimlilar
+</button>
+</div>`).join("")||"<p>Kitob topilmadi.</p>";
+}
+
+function setCategory(c,btn){
+category=c;
+document.querySelectorAll(".categories button").forEach(b=>b.classList.remove("active"));
+btn.classList.add("active");
+showBooks();
+}
+
+function favorite(name){
+if(favorites.includes(name)){
+favorites=favorites.filter(x=>x!==name);
+}else{favorites.push(name)}
+localStorage.setItem("favorites",JSON.stringify(favorites));
+showBooks();
+}
+showBooks();
+</script>
+
+</body>
+</html>
