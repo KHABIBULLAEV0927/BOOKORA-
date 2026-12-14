@@ -6,7 +6,7 @@ const books = [
     category: "history",
     description: "Boburning hayoti, faoliyati va tarixiy voqealar haqida asar.",
    pdf: "https://akbt.urdu.uz/uz/books/173"
-    pdf: "https://akbt.urdu.uz/uz/books/173"https://akbt.urdu.uz/uz/books/173
+    
   },
   {
     id: 2,
