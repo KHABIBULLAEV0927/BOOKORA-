@@ -5,7 +5,7 @@ const books = [
     author: "Zahiriddin Muhammad Bobur",
     category: "history",
     description: "Boburning hayoti, faoliyati va tarixiy voqealar haqida asar.",
-    cover: "images/boburnoma.jpg",
+    pdf: "https://akbt.urdu.uz/uz/books/173"
     pdf: "https://akbt.urdu.uz/uz/books/173"https://akbt.urdu.uz/uz/books/173
   },
   {
