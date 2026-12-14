@@ -6,68 +6,177 @@
 <title>BOOKORA — Elektron kutubxona</title>
 
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;
- font-family:Arial,sans-serif;
- background:#f4f7fc;
- color:#172554;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
-header{
- background:#102653;
- color:white;
- padding:22px 7%;
- display:flex;
- justify-content:space-between;
- align-items:center;
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6fb;
+    color: #172033;
+    transition: .3s;
 }
-.logo{font-size:30px;font-weight:bold;color:#60a5fa}
-.hero{
- text-align:center;
- padding:65px 15px;
- background:linear-gradient(135deg,#102653,#2563eb);
- color:white;
+
+header {
+    background: #101d3a;
+    color: white;
+    padding: 22px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
 }
-.hero h1{font-size:38px}
-.search{
- width:90%;max-width:550px;
- padding:16px;border:0;
- border-radius:12px;font-size:16px;
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    letter-spacing: 2px;
 }
-.container{padding:30px 7%}
-.categories{
- display:flex;flex-wrap:wrap;gap:10px;
- margin:20px 0;
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 10px;
 }
-button{
- cursor:pointer;border:0;
- padding:11px 17px;
- border-radius:9px;
- background:#dbeafe;color:#1e40af;
+
+.hero {
+    padding: 65px 7%;
+    background: linear-gradient(120deg,#172d59,#4169e1);
+    color: white;
+    text-align: center;
 }
-button.active{background:#1d4ed8;color:white}
-.books{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
- gap:20px;
+
+.hero h1 {
+    font-size: 38px;
+    margin-bottom: 15px;
 }
-.card{
- background:white;padding:15px;
- border-radius:14px;
- box-shadow:0 4px 15px #0000000d;
+
+.hero p {
+    margin-bottom: 25px;
 }
-.cover{
- height:190px;
- border-radius:9px;
- display:flex;align-items:center;
- justify-content:center;
- background:linear-gradient(145deg,#1e3a8a,#60a5fa);
- color:white;font-size:22px;font-weight:bold;
+
+.search {
+    width: 90%;
+    max-width: 550px;
+    padding: 15px;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
 }
-.card h3{font-size:16px}
-footer{
- text-align:center;background:#102653;
- color:white;padding:25px;margin-top:40px;
+
+.container {
+    padding: 35px 7%;
+}
+
+h2 {
+    margin-bottom: 22px;
+}
+
+.categories {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.category {
+    padding: 12px 18px;
+    background: white;
+    border-radius: 10px;
+    cursor: pointer;
+    border: 1px solid #ddd;
+}
+
+.category.active {
+    background: #315bd6;
+    color: white;
+}
+
+.books {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(170px,1fr));
+    gap: 20px;
+}
+
+.book {
+    background: white;
+    border-radius: 14px;
+    padding: 15px;
+    box-shadow: 0 4px 15px #00000010;
+    transition: .2s;
+}
+
+.book:hover {
+    transform: translateY(-5px);
+}
+
+.book img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    border-radius: 8px;
+    background: #e5e9f2;
+}
+
+.book h3 {
+    font-size: 16px;
+    margin: 12px 0 7px;
+}
+
+.book p {
+    color: #777;
+    font-size: 13px;
+}
+
+.book button {
+    margin-top: 12px;
+    padding: 10px;
+    width: 100%;
+    border: none;
+    border-radius: 8px;
+    background: #315bd6;
+    color: white;
+    cursor: pointer;
+}
+
+footer {
+    background: #101d3a;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 40px;
+}
+
+.dark {
+    background: #101827;
+    color: white;
+}
+
+.dark .book,
+.dark .category {
+    background: #202d43;
+    color: white;
+    border-color: #34445d;
+}
+
+.dark .book p {
+    color: #bbb;
+}
+
+.dark .category.active {
+    background: #315bd6;
+}
+
+@media(max-width:600px) {
+    .hero h1 {
+        font-size: 28px;
+    }
+    header {
+        justify-content: center;
+    }
 }
 </style>
 </head>
@@ -75,92 +184,143 @@ footer{
 <body>
 
 <header>
-<div class="logo">BOOKORA</div>
-<div>📚 Elektron kutubxona</div>
+    <div class="logo">📚 BOOKORA</div>
+    <nav>
+        <a href="#">Bosh sahifa</a>
+        <a href="#books">Kitoblar</a>
+        <a href="#categories">Kategoriyalar</a>
+    </nav>
+    <button onclick="toggleDark()">🌙</button>
 </header>
 
 <section class="hero">
-<h1>Bilimlar sari cheksiz yo‘l!</h1>
-<p>5000+ kitob uchun yagona manzil</p>
-<input class="search" id="search"
-placeholder="Kitob nomini qidiring..."
-oninput="showBooks()">
+    <h1>BOOKORA elektron kutubxonasiga xush kelibsiz!</h1>
+    <p>Bilim olish uchun eng yaxshi manzil.</p>
+    <input
+        class="search"
+        id="search"
+        type="text"
+        placeholder="Kitob yoki muallif nomini qidiring..."
+        oninput="renderBooks()"
+    >
 </section>
 
 <main class="container">
-<h2>Kitob kategoriyalari</h2>
 
-<div class="categories" id="categories">
-<button class="active" onclick="setCategory('Barchasi',this)">Barchasi</button>
-<button onclick="setCategory('Badiiy adabiyot',this)">Badiiy</button>
-<button onclick="setCategory('Tarixiy kitoblar',this)">Tarixiy</button>
-<button onclick="setCategory('Ilmiy kitoblar',this)">Ilmiy</button>
-<button onclick="setCategory('Diniy adabiyotlar',this)">Diniy</button>
-<button onclick="setCategory('Psixologiya',this)">Psixologiya</button>
-<button onclick="setCategory('Biznes va iqtisod',this)">Biznes</button>
-<button onclick="setCategory('Bolalar adabiyoti',this)">Bolalar</button>
-<button onclick="setCategory('Darsliklar',this)">Darsliklar</button>
-<button onclick="setCategory('Jahon adabiyoti',this)">Jahon adabiyoti</button>
-</div>
+<section id="categories">
+    <h2>📖 Kitob kategoriyalari</h2>
+    <div class="categories" id="categoriesList"></div>
+</section>
 
-<h2>📖 Kitoblar javoni</h2>
-<div class="books" id="books"></div>
+<section id="books">
+    <h2>📚 Barcha kitoblar</h2>
+    <div class="books" id="booksList"></div>
+</section>
+
 </main>
 
 <footer>
-<h2>BOOKORA</h2>
-<p>Bilimlar sari cheksiz yo‘l!</p>
-<p>© 2026 BOOKORA</p>
+    <h2>BOOKORA</h2>
+    <p>Kitoblar orqali kelajak sari!</p>
+    <p>© 2026 BOOKORA. Barcha huquqlar himoyalangan.</p>
 </footer>
 
+<script src="books.js"></script>
+
 <script>
-const books=[
-{ name:"O‘tkan kunlar",author:"Abdulla Qodiriy",cat:"Badiiy adabiyot"},
-{ name:"Mehrobdan chayon",author:"Abdulla Qodiriy",cat:"Badiiy adabiyot"},
-{ name:"Shum bola",author:"G‘afur G‘ulom",cat:"Badiiy adabiyot"},
-{ name:"Tarixi jadid",author:"Tarixiy asar",cat:"Tarixiy kitoblar"},
-{ name:"Psixologiya asoslari",author:"Turli mualliflar",cat:"Psixologiya"},
-{ name:"Matematika",author:"O‘quv qo‘llanma",cat:"Darsliklar"},
-{ name:"Ilm va tafakkur",author:"Ilmiy asar",cat:"Ilmiy kitoblar"},
-{ name:"Bolalar olami",author:"Bolalar uchun",cat:"Bolalar adabiyoti"}
+const categoryNames = [
+    "Barchasi",
+    "Badiiy adabiyot",
+    "Tarix",
+    "Ilm-fan",
+    "Diniy adabiyot",
+    "Psixologiya",
+    "Biznes",
+    "Bolalar adabiyoti",
+    "Darsliklar",
+    "Jahon adabiyoti"
 ];
 
-let category="Barchasi";
-let favorites=JSON.parse(localStorage.getItem("favorites")||"[]");
+let selectedCategory = "Barchasi";
 
-function showBooks(){
-let q=document.getElementById("search").value.toLowerCase();
-let filtered=books.filter(b=>
-b.name.toLowerCase().includes(q)&&
-(category==="Barchasi"||b.cat===category)
-);
-document.getElementById("books").innerHTML=
-filtered.map(b=>`
-<div class="card">
-<div class="cover">BOOKORA</div>
-<h3>${b.name}</h3>
-<p>${b.author}</p>
-<button onclick="favorite('${b.name}')">
-${favorites.includes(b.name)?"❤️":"🤍"} Sevimlilar
-</button>
-</div>`).join("")||"<p>Kitob topilmadi.</p>";
+function getBooks() {
+    return typeof books !== "undefined" ? books : [];
 }
 
-function setCategory(c,btn){
-category=c;
-document.querySelectorAll(".categories button").forEach(b=>b.classList.remove("active"));
-btn.classList.add("active");
-showBooks();
+function renderCategories() {
+    const box = document.getElementById("categoriesList");
+
+    box.innerHTML = categoryNames.map(category => `
+        <button class="category ${selectedCategory === category ? "active" : ""}"
+        onclick="selectCategory('${category}')">
+        ${category}
+        </button>
+    `).join("");
 }
 
-function favorite(name){
-if(favorites.includes(name)){
-favorites=favorites.filter(x=>x!==name);
-}else{favorites.push(name)}
-localStorage.setItem("favorites",JSON.stringify(favorites));
-showBooks();
+function selectCategory(category) {
+    selectedCategory = category;
+    renderCategories();
+    renderBooks();
 }
-showBooks();
+
+function renderBooks() {
+    const list = document.getElementById("booksList");
+    const query = document.getElementById("search").value.toLowerCase();
+
+    const filtered = getBooks().filter(book => {
+        const title = (book.title || book.name || "").toLowerCase();
+        const author = (book.author || "").toLowerCase();
+        const category = book.category || "";
+
+        const matchesSearch =
+            title.includes(query) || author.includes(query);
+
+        const matchesCategory =
+            selectedCategory === "Barchasi" ||
+            category === selectedCategory;
+
+        return matchesSearch && matchesCategory;
+    });
+
+    if (!filtered.length) {
+        list.innerHTML = "<p>Hozircha kitob topilmadi.</p>";
+        return;
+    }
+
+    list.innerHTML = filtered.map(book => `
+        <article class="book">
+            <img src="${book.cover || book.image || 'https://placehold.co/300x420?text=BOOKORA'}"
+            alt="Kitob muqovasi">
+            <h3>${book.title || book.name || "Nomsiz kitob"}</h3>
+            <p>${book.author || "Muallif noma'lum"}</p>
+            <button onclick="openBook('${book.id || ""}')">
+                📖 O'qish
+            </button>
+        </article>
+    `).join("");
+}
+
+function openBook(id) {
+    const book = getBooks().find(b => String(b.id) === String(id));
+
+    if (!book) return;
+
+    const url = book.pdf || book.file || book.url;
+
+    if (url) {
+        window.open(url, "_blank");
+    } else {
+        alert("Bu kitob uchun o'qish fayli hali qo'shilmagan.");
+    }
+}
+
+function toggleDark() {
+    document.body.classList.toggle("dark");
+}
+
+renderCategories();
+renderBooks();
 </script>
 
 </body>
